@@ -2,56 +2,71 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title> Sistema Integrado de Chamadas - Login </title>
+    <title>Sistema Integrado de Chamadas 2027 - Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
         :root { --primary: #0f172a; --accent: #3b82f6; --bg: #f8fafc; --error: #ef4444; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
-        .login-card { background: white; width: 100%; max-width: 400px; padding: 45px 35px; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.05); text-align: center; border: 1px solid rgba(0,0,0,0.03); animation: fadeIn 0.5s ease; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; transition: background 0.5s; }
+        .login-card { background: white; width: 100%; max-width: 400px; padding: 45px 35px; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.05); text-align: center; border: 1px solid rgba(0,0,0,0.03); animation: fadeIn 0.5s ease; position: relative; z-index: 2; }
         .icon-box { width: 65px; height: 65px; background: #eff6ff; color: var(--accent); border-radius: 22px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
         h1 { font-size: 1.7rem; font-weight: 800; color: var(--primary); margin: 0 0 5px 0; }
         .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 30px; font-weight: 600; display: block; }
-        
+        .banner-festivo { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 14px; font-size: 0.8rem; font-weight: 800; margin-bottom: 20px; display: none; }
+
         .input-group { margin-bottom: 15px; width: 100%; position: relative; }
         input { width: 100%; padding: 18px 20px; border-radius: 20px; border: 2px solid #f1f5f9; font-size: 1rem; font-family: inherit; font-weight: 600; box-sizing: border-box; outline: none; transition: 0.3s; }
         input:focus { border-color: var(--accent); background: #fff; }
-        
         .toggle-pass { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; user-select: none; }
         .toggle-pass:hover { color: var(--accent); }
 
         .btn-entrar { width: 100%; padding: 20px; background: var(--primary); color: white; border: none; border-radius: 20px; font-size: 1rem; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 10px; }
         .btn-entrar:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
-        
+
         .unidade-grid { display: grid; gap: 12px; margin-top: 20px; }
         .btn-unidade { padding: 20px; background: #f8fafc; border: 2px solid #f1f5f9; border-radius: 20px; cursor: pointer; font-weight: 700; color: #475569; transition: 0.3s; }
         .btn-unidade:hover { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
-        
+
         .hidden { display: none !important; }
         .signature { margin-top: 30px; font-size: 0.6rem; font-weight: 800; color: #cbd5e1; letter-spacing: 2px; text-transform: uppercase; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TEMA NATALINO (DEZEMBRO) */
+        body.tema-natal { background: linear-gradient(135deg, #7f1d1d 0%, #14532d 100%); --primary: #991b1b; --accent: #16a34a; }
+        body.tema-natal .login-card { border: 3px solid #facc15; box-shadow: 0 25px 60px rgba(0,0,0,0.3); }
+        body.tema-natal .icon-box { background: #fef2f2; color: #dc2626; }
+        body.tema-natal .banner-festivo { display: block; background: #fef2f2; color: #991b1b; border-color: #f87171; }
+
+        /* TEMA ANO NOVO (31/12 e 01/01) */
+        body.tema-anonovo { background: linear-gradient(135deg, #020617 0%, #1e3a8a 100%); --primary: #0f172a; --accent: #eab308; }
+        body.tema-anonovo .login-card { border: 3px solid #eab308; box-shadow: 0 25px 60px rgba(234,179,8,0.2); }
+        body.tema-anonovo .banner-festivo { display: block; background: #fefce8; color: #854d0e; border-color: #fde047; }
+
+        .snowflake { position: fixed; top: -10px; color: rgba(255,255,255,0.75); user-select: none; pointer-events: none; z-index: 1; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh); } }
     </style>
 </head>
 <body>
 
     <div class="login-card" id="card-login">
-        <div class="icon-box"><span class="material-symbols-rounded">shield_person</span></div>
+        <div class="banner-festivo" id="banner-festivo"></div>
+        <div class="icon-box"><span class="material-symbols-rounded" id="login-icon">shield_person</span></div>
         <h1>Sistema Integrado de Chamadas</h1>
-        <span class="sub">Acesso Identificado</span>
-        
+        <span class="sub">Acesso Identificado • Versão 2027</span>
+
         <div class="input-group">
             <input type="text" id="user" placeholder="Usuário">
         </div>
-        
+
         <div class="input-group">
             <input type="password" id="pass" placeholder="Senha">
             <span class="material-symbols-rounded toggle-pass" onclick="toggleSenha()">visibility</span>
         </div>
-        
+
         <button class="btn-entrar" onclick="validar()">Acessar Sistema</button>
         <div id="msg-erro" style="color:var(--error); font-size:0.8rem; margin-top:15px; display:none; font-weight: 700;">Usuário ou senha incorretos.</div>
-        <div class="signature">Designed by Lucas Freitas Gomes © 2026</div>
+        <div class="signature">Designed by Lucas Freitas Gomes © 2027</div>
     </div>
 
     <div class="login-card hidden" id="card-unidades">
@@ -59,10 +74,49 @@
         <h1 id="welcome">Olá!</h1>
         <span class="sub">Selecione a unidade de hoje</span>
         <div class="unidade-grid" id="grid-unidades"></div>
-        <div class="signature">Designed by Lucas Freitas Gomes © 2026</div>
+        <div class="signature">Designed by Lucas Freitas Gomes © 2027</div>
     </div>
 
 <script>
+    // --- DETECÇÃO AUTOMÁTICA DE DATAS COMEMORATIVAS ---
+    (function aplicarTemaSazonal() {
+        const hoje = new Date();
+        const mes = hoje.getMonth() + 1; // 1-12
+        const dia = hoje.getDate();
+        const ano = hoje.getFullYear();
+        const banner = document.getElementById('banner-festivo');
+        const icon = document.getElementById('login-icon');
+
+        if ((mes === 12 && dia === 31) || (mes === 1 && dia === 1)) {
+            const proximoAno = (mes === 12) ? ano + 1 : ano;
+            document.body.classList.add('tema-anonovo');
+            banner.innerText = `✨ Feliz Ano Novo! Que ${proximoAno} seja repleto de saúde e paz!`;
+            icon.innerText = 'celebration';
+        } else if (mes === 12) {
+            document.body.classList.add('tema-natal');
+            if (dia === 24 || dia === 25) {
+                banner.innerText = '🎄 Feliz Natal a todos os pacientes e profissionais!';
+            } else {
+                banner.innerText = '🎄 Boas Festas! Edição Especial de Natal';
+            }
+            icon.innerText = 'park';
+            criarNeve();
+        }
+    })();
+
+    function criarNeve() {
+        for (let i = 0; i < 20; i++) {
+            const f = document.createElement('div');
+            f.className = 'snowflake';
+            f.innerText = '❄';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.fontSize = (Math.random() * 14 + 10) + 'px';
+            f.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            f.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(f);
+        }
+    }
+
     const PROFISSIONAIS = {
         "julianapaz.med": { pass: "@2026", nome: "Drª. Juliana Paz de Bravo", cargo: "Médica", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
         "abdelhafes.med": { pass: "@2026", nome: "Drº. Abdel Hafes Kaed Ibayrat", cargo: "Médico", multi: true, unidades: [{id:"aero", n:"CRS Aero Rancho"}]},
@@ -158,42 +212,36 @@
         "tv.uni": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "uni", un: "UPA Universitário", tipo: "tv" },
         "tv.nb": { pass: "@tv2026", nome: "TV", cargo: "TV", multi: false, id: "nb", un: "CRS Nova Bahia", tipo: "tv" }, 
         "admin": { pass: "@admin", nome: "Gestor", cargo: "Gerência", multi: true, tipo: "gerencia", unidades: [{id:"aero", n:"CRS Aero Rancho"}, {id:"tira", n:"CRS Tiradentes"}, {id:"nb", n:"CRS Nova Bahia"}, {id:"uni", n:"UPA Universitário"}]}
-};
+    };
 
     function toggleSenha() {
         const p = document.getElementById('pass');
         const icon = document.querySelector('.toggle-pass');
-        if(p.type === "password") {
-            p.type = "text";
-            icon.innerText = "visibility_off";
-        } else {
-            p.type = "password";
-            icon.innerText = "visibility";
-        }
+        if(p.type === "password") { p.type = "text"; icon.innerText = "visibility_off"; }
+        else { p.type = "password"; icon.innerText = "visibility"; }
     }
 
     function validar() {
-    const u = document.getElementById('user').value.toLowerCase().trim();
-    const p = document.getElementById('pass').value;
-    const user = PROFISSIONAIS[u];
+        const u = document.getElementById('user').value.toLowerCase().trim();
+        const p = document.getElementById('pass').value;
+        const user = PROFISSIONAIS[u];
 
-    if(user && user.pass === p) {
-        if(user.multi) {
-            document.getElementById('card-login').classList.add('hidden');
-            document.getElementById('card-unidades').classList.remove('hidden');
-            document.getElementById('welcome').innerText = "Olá, " + user.nome.split(' ')[0];
-            
-            // Criando os botões com o tipo dinâmico:
-            document.getElementById('grid-unidades').innerHTML = user.unidades.map(un => 
-                `<div class="btn-unidade" onclick="entrar('${un.id}','${un.n}','${user.nome}','${user.cargo}', '${user.tipo || "painel"}')">${un.n}</div>`
-            ).join('');
+        if(user && user.pass === p) {
+            if(user.multi) {
+                document.getElementById('card-login').classList.add('hidden');
+                document.getElementById('card-unidades').classList.remove('hidden');
+                document.getElementById('welcome').innerText = "Olá, " + user.nome.split(' ')[0];
+                document.getElementById('grid-unidades').innerHTML = user.unidades.map(un => 
+                    `<div class="btn-unidade" onclick="entrar('${un.id}','${un.n}','${user.nome}','${user.cargo}', '${user.tipo || "painel"}')">${un.n}</div>`
+                ).join('');
+            } else { 
+                entrar(user.id, user.un, user.nome, user.cargo, user.tipo || "painel"); 
+            }
         } else { 
-            entrar(user.id, user.un, user.nome, user.cargo, user.tipo || "painel"); 
+            document.getElementById('msg-erro').style.display="block"; 
         }
-    } else { 
-        document.getElementById('msg-erro').style.display="block"; 
     }
-}
+
     function entrar(id, un, nome, cargo, tipo) {
         sessionStorage.clear();
         sessionStorage.setItem('logado', 'true');
@@ -201,21 +249,13 @@
         sessionStorage.setItem('u_nome', un);
         sessionStorage.setItem('p_nome', nome); 
         sessionStorage.setItem('p_cargo', cargo);
-        
-        // Se for admin, ele pergunta o que quer abrir
+
         if(tipo === "gerencia") {
             const escolha = confirm("Deseja abrir a TV desta unidade?\n\n[OK] para ver a TV\n[Cancelar] para Gestão");
-            if(escolha) {
-                window.location.href = "tv.html";
-            } else {
-                window.location.href = "gerencia.html";
-            }
-            return; // Interrompe para não executar o código abaixo
+            window.location.href = escolha ? "tv.html" : "gerencia.html";
+            return;
         }
-
-        // Lógica normal para os outros usuários
-        if(tipo === "tv") window.location.href = "tv.html";
-        else window.location.href = "painel.html";
+        window.location.href = (tipo === "tv") ? "tv.html" : "painel.html";
     }
 </script>
 </body>

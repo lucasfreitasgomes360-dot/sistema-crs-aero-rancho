@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Painel de Atendimento - SESAU</title>
+    <title>Painel de Atendimento 2027 - SESAU</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -10,38 +10,23 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
     <style>
         :root { --primary: #0f172a; --accent: #3b82f6; --bg: #f1f5f9; --success: #10b981; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; box-sizing: border-box; }
-        
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; box-sizing: border-box; transition: background 0.5s; }
         .card { background: white; width: 100%; max-width: 500px; padding: 35px; border-radius: 35px; box-shadow: 0 20px 40px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.02); margin-top: 20px; box-sizing: border-box; }
-        
         .header { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 500px; margin-bottom: 10px; }
         .user-badge { background: white; padding: 10px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
-        
+        .banner-festivo { width: 100%; max-width: 500px; padding: 12px 18px; border-radius: 18px; font-size: 0.85rem; font-weight: 800; text-align: center; margin-bottom: 10px; display: none; box-sizing: border-box; }
+
         .grid-salas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
         .btn-sala { padding: 20px; background: #f8fafc; border: 2px solid #f1f5f9; border-radius: 20px; cursor: pointer; font-weight: 700; text-align: center; transition: 0.3s; }
         .btn-sala:hover { border-color: var(--accent); color: var(--accent); background: #eff6ff; }
 
-        .input-paciente { 
-            width: 100%; padding: 20px; border-radius: 20px; border: 2px solid #f1f5f9; 
-            font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 20px; 
-            outline: none; transition: 0.3s; text-transform: uppercase;
-            box-sizing: border-box; display: block;
-        }
-
-        .input-paciente:focus { 
-            border-color: var(--accent); 
-            background-color: #fff;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
-        }
-
+        .input-paciente { width: 100%; padding: 20px; border-radius: 20px; border: 2px solid #f1f5f9; font-size: 1.5rem; font-weight: 800; text-align: center; margin-bottom: 20px; outline: none; transition: 0.3s; text-transform: uppercase; box-sizing: border-box; display: block; }
+        .input-paciente:focus { border-color: var(--accent); background-color: #fff; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
         .btn-chamar { width: 100%; padding: 22px; background: var(--primary); color: white; border: none; border-radius: 22px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
         .btn-chamar:active { transform: scale(0.98); }
-
         .btn-silencio { width: 100%; padding: 18px; background: #f59e0b; color: white; border: none; border-radius: 20px; font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
         .btn-silencio:hover { background: #d97706; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(245, 158, 11, 0.25); }
-        .btn-silencio:active { transform: scale(0.98); }
-        
-        #success-check { color: var(--success); display: none; align-items: center; gap: 5px; font-weight: 800; margin-top: 10px; animation: bounce 0.5s ease; }
+        #success-check { color: var(--success); display: none; align-items: center; gap: 5px; font-weight: 800; margin-top: 10px; }
 
         .hist-title { font-size: 0.9rem; font-weight: 800; color: #94a3b8; margin: 30px 0 15px; letter-spacing: 1px; text-transform: uppercase; }
         .hist-item { background: #f8fafc; padding: 15px 20px; border-radius: 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #f1f5f9; }
@@ -49,7 +34,6 @@
         .hist-info small { color: #64748b; }
         .btn-rechamada { background: var(--accent); color: white; border: none; padding: 8px 15px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
 
-        /* Estilização do Chat Local - LGPD (Saúde) */
         .chat-card { padding: 25px; margin-top: 20px; }
         .chat-header-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
         .chat-header-info h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
@@ -61,24 +45,34 @@
         .msg-bubble small { display: block; font-size: 0.7rem; opacity: 0.8; margin-bottom: 2px; font-weight: 700; }
         .chat-input-row { display: flex; gap: 8px; }
         .chat-input-row input { flex: 1; padding: 14px; border-radius: 16px; border: 2px solid #f1f5f9; font-size: 0.9rem; font-weight: 600; outline: none; }
-        .chat-input-row input:focus { border-color: var(--accent); }
         .chat-input-row button { background: var(--accent); color: white; border: none; padding: 0 18px; border-radius: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
         .hidden { display: none !important; }
-        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
-
         footer { width: 100%; max-width: 500px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; text-align: center; margin-bottom: 20px; }
         .signature { margin: 0; font-size: 0.7rem; color: #94a3b8; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+        /* TEMAS SAZONAIS */
+        body.tema-natal { background: linear-gradient(180deg, #7f1d1d 0%, #14532d 100%); --primary: #991b1b; --accent: #16a34a; }
+        body.tema-natal .card { border: 2px solid #facc15; }
+        body.tema-natal .banner-festivo { display: block; background: #fef2f2; color: #991b1b; border: 2px solid #facc15; }
+        body.tema-natal .signature { color: #fef08a; }
+
+        body.tema-anonovo { background: linear-gradient(180deg, #020617 0%, #1e3a8a 100%); --primary: #0f172a; --accent: #eab308; }
+        body.tema-anonovo .card { border: 2px solid #eab308; }
+        body.tema-anonovo .banner-festivo { display: block; background: #fefce8; color: #854d0e; border: 2px solid #eab308; }
+        body.tema-anonovo .signature { color: #fef08a; }
     </style>
 </head>
 <body>
+
+    <div class="banner-festivo" id="banner-festivo"></div>
 
     <div class="header">
         <div class="user-badge">
             <span class="material-symbols-rounded" style="color:var(--accent)">account_circle</span>
             <span id="prof-nome">Profissional</span>
         </div>
-        <button onclick="location.href='index.html'" style="border:none; background:none; color:#ef4444; font-weight:800; cursor:pointer;">Sair</button>
+        <button onclick="location.href='index.html'" style="border:none; background:white; padding:8px 16px; border-radius:20px; color:#ef4444; font-weight:800; cursor:pointer;">Sair</button>
     </div>
 
     <div class="card" id="step-salas">
@@ -92,98 +86,91 @@
             <b id="sala-ativa" style="color:var(--accent); font-size:1.2rem;">SALA</b>
             <a onclick="location.reload()" style="cursor:pointer; font-size:0.8rem; color:#94a3b8; font-weight:700;">Trocar sala</a>
         </div>
-        
         <input type="text" id="paciente" class="input-paciente" placeholder="NOME DO PACIENTE" autocomplete="off">
-        
         <button class="btn-chamar" onclick="chamar()">
-            <span class="material-symbols-rounded">campaign</span>
-            CHAMAR AGORA
+            <span class="material-symbols-rounded">campaign</span> CHAMAR AGORA
         </button>
-
         <button class="btn-silencio" onclick="solicitarSilencio()">
-            <span class="material-symbols-rounded">volume_off</span>
-            SOLICITAR SILÊNCIO / CONSCIENTIZAÇÃO
+            <span class="material-symbols-rounded">volume_off</span> SOLICITAR SILÊNCIO / CONSCIENTIZAÇÃO
         </button>
-
-        <div id="success-check">
-            <span class="material-symbols-rounded">check_circle</span> CHAMADO ENVIADO!
-        </div>
-
+        <div id="success-check"><span class="material-symbols-rounded">check_circle</span> CHAMADO ENVIADO!</div>
         <div class="hist-title">Últimos chamados</div>
         <div id="historico"></div>
     </div>
 
-    <!-- CHAT LOCAL APENAS PARA SAÚDE (MÉDICOS E ENFERMAGEM) -->
     <div class="card chat-card hidden" id="card-chat-saude">
         <div class="chat-header-info">
-            <h3>
-                <span class="material-symbols-rounded" style="color:var(--accent)">forum</span> 
-                Comunicação Interna
-            </h3>
+            <h3><span class="material-symbols-rounded" style="color:var(--accent)">forum</span> Comunicação Interna</h3>
             <span class="chat-tag-lgpd">LGPD / Volátil</span>
         </div>
         <div id="chat-messages" class="chat-messages-container"></div>
         <div class="chat-input-row">
             <input type="text" id="chat-input" placeholder="Mensagem para a equipe de saúde..." maxlength="200" autocomplete="off">
-            <button id="btn-chat-send">
-                <span class="material-symbols-rounded">send</span>
-            </button>
+            <button id="btn-chat-send"><span class="material-symbols-rounded">send</span></button>
         </div>
     </div>
 
     <footer>
-        <p class="signature">
-            Tecnologia Integrada <span style="color: #3b82f6;">●</span> 
-            <span style="color: #0f172a;">Lucas Freitas Gomes</span> © 2026
-        </p>
+        <p class="signature">Tecnologia Integrada ● Lucas Freitas Gomes © 2027</p>
     </footer>
 
 <script>
+    (function aplicarTemaSazonal() {
+        const hoje = new Date();
+        const mes = hoje.getMonth() + 1;
+        const dia = hoje.getDate();
+        const ano = hoje.getFullYear();
+        const banner = document.getElementById('banner-festivo');
+
+        if ((mes === 12 && dia === 31) || (mes === 1 && dia === 1)) {
+            const proximoAno = (mes === 12) ? ano + 1 : ano;
+            document.body.classList.add('tema-anonovo');
+            banner.innerText = `✨ Feliz Ano Novo! Que ${proximoAno} traga muita saúde e realizações a toda a equipe!`;
+        } else if (mes === 12) {
+            document.body.classList.add('tema-natal');
+            banner.innerText = (dia === 24 || dia === 25)
+                ? '🎄 Feliz Natal! Obrigado pelo seu cuidado e dedicação neste dia especial!'
+                : '🎄 Dezembro Especial • Boas Festas a todos!';
+        }
+    })();
+
     const SALAS = {
-        "aero": { 
-            "Médica": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"], 
+        "aero": {
+            "Médica": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"],
             "Médico": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"],
-            "Enfermeira": ["Triagem 01", "Triagem 02"],
-            "Enfermeiro": ["Triagem 01", "Triagem 02"],
+            "Enfermeira": ["Triagem 01", "Triagem 02"], "Enfermeiro": ["Triagem 01", "Triagem 02"],
             "Técnico de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"],
             "Técnica de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"]
         },
-        "coop": { 
-            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5"], 
-            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5"], 
-            "Enfermeira": ["Classificação de Risco"], 
-            "Enfermeiro": ["Classificação de Risco"],
-            "Técnico de Enf.": ["Hidratação"],
-            "Técnica de Enf.": ["Hidratação"]            
+        "coop": {
+            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5"],
+            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5"],
+            "Enfermeira": ["Classificação de Risco"], "Enfermeiro": ["Classificação de Risco"],
+            "Técnico de Enf.": ["Hidratação"], "Técnica de Enf.": ["Hidratação"]
         },
-        "leblon": { 
-            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8","Consultório 9"], 
-            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8","Consultório 9"], 
-            "Enfermeira": ["Classificação de Risoc 01", "Classificação 02"], 
-            "Enfermeiro": ["Classificação de Risoc 01", "Classificação 02"],
-            "Técnico de Enf.": ["Hidratação"],
-            "Técnica de Enf.": ["Hidratação"]            
+        "leblon": {
+            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9"],
+            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9"],
+            "Enfermeira": ["Classificação de Risco 01", "Classificação 02"], "Enfermeiro": ["Classificação de Risco 01", "Classificação 02"],
+            "Técnico de Enf.": ["Hidratação"], "Técnica de Enf.": ["Hidratação"]
         },
-        "uni": { 
-            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9", "Consultório 10"], 
-            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9", "Consultório 10"], 
-            "Enfermeira": ["Classificação de risco 01", "Classificação de risco 02"], 
-            "Enfermeiro": ["Classificação de risco 01", "Classificação de risco 02"],
+        "uni": {
+            "Médica": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9", "Consultório 10"],
+            "Médico": ["Consultório 1", "Consultório 2", "Consultório 3", "Consultório 4", "Consultório 5", "Consultório 6", "Consultório 7", "Consultório 8", "Consultório 9", "Consultório 10"],
+            "Enfermeira": ["Classificação de risco 01", "Classificação de risco 02"], "Enfermeiro": ["Classificação de risco 01", "Classificação de risco 02"],
             "Técnico de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"],
             "Técnica de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"]
         },
-        "nb": { 
-            "Médica": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"], 
-            "Médico": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"], 
-            "Enfermeira": ["Triagem 01", "Triagem 02"], 
-            "Enfermeiro": ["Triagem 01", "Triagem 02"],
+        "nb": {
+            "Médica": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"],
+            "Médico": ["Consultório 01", "Consultório 02", "Consultório 03", "Consultório 04", "Consultório 05"],
+            "Enfermeira": ["Triagem 01", "Triagem 02"], "Enfermeiro": ["Triagem 01", "Triagem 02"],
             "Técnico de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"],
             "Técnica de Enf.": ["Triagem 01", "Triagem 02", "Reidratação", "Medicação"]
         }
     };
 
     if(sessionStorage.getItem('logado') !== 'true') window.location.href="index.html";
-    
     const uID = sessionStorage.getItem('u_id');
     const uNome = sessionStorage.getItem('u_nome');
     const pNome = sessionStorage.getItem('p_nome');
@@ -192,20 +179,13 @@
     document.getElementById('prof-nome').innerText = pNome;
     document.getElementById('unidade-label').innerText = uNome;
 
-    const firebaseConfig = { 
-        apiKey: "AIzaSyBRe3t7YCWUkggxBjE6d4OS4on4MrJ5J1A", 
-        databaseURL: "https://sistema-crs-aero-rancho-default-rtdb.firebaseio.com" 
-    };
+    const firebaseConfig = { apiKey: "AIzaSyBRe3t7YCWUkggxBjE6d4OS4on4MrJ5J1A", databaseURL: "https://sistema-crs-aero-rancho-default-rtdb.firebaseio.com" };
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    let salaSelecionada = "";
-    let hist = [];
-
+    let salaSelecionada = "", hist = [];
     const salasDaUnidade = SALAS[uID] ? SALAS[uID][pCargo] : ["Consultório Geral"];
-    document.getElementById('lista-salas').innerHTML = (salasDaUnidade || ["Consultório Geral"]).map(s => 
-        `<div class="btn-sala" onclick="selecionarSala('${s}')">${s}</div>`
-    ).join('');
+    document.getElementById('lista-salas').innerHTML = (salasDaUnidade || ["Consultório Geral"]).map(s => `<div class="btn-sala" onclick="selecionarSala('${s}')">${s}</div>`).join('');
 
     function selecionarSala(s) {
         salaSelecionada = s;
@@ -217,20 +197,12 @@
     function chamar(nomeRechamar = null) {
         const input = document.getElementById('paciente');
         const nome = nomeRechamar || input.value.trim().toUpperCase();
-        
         if(!nome) return;
-
-        db.ref(uID + '/chamada').set({
-            senha: nome,
-            consultorio: salaSelecionada,
-            medico: pNome,
-            time: Date.now()
-        }).then(() => {
+        db.ref(uID + '/chamada').set({ senha: nome, consultorio: salaSelecionada, medico: pNome, time: Date.now() }).then(() => {
             const check = document.getElementById('success-check');
             check.innerHTML = '<span class="material-symbols-rounded">check_circle</span> CHAMADO ENVIADO!';
             check.style.display = 'flex';
             setTimeout(() => { check.style.display = 'none'; }, 2000);
-
             if(!nomeRechamar) {
                 hist.unshift({ nome, hora: new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) });
                 if(hist.length > 4) hist.pop();
@@ -249,53 +221,25 @@
             time: Date.now()
         }).then(() => {
             const check = document.getElementById('success-check');
-            check.innerHTML = '<span class="material-symbols-rounded">check_circle</span> AVISO DE SILÊNCIO ENVIADO PARA A TV!';
+            check.innerHTML = '<span class="material-symbols-rounded">check_circle</span> AVISO DE SILÊNCIO ENVIADO!';
             check.style.display = 'flex';
-            setTimeout(() => { 
-                check.style.display = 'none'; 
-                check.innerHTML = '<span class="material-symbols-rounded">check_circle</span> CHAMADO ENVIADO!';
-            }, 2500);
+            setTimeout(() => { check.style.display = 'none'; }, 2500);
         });
     }
 
     function renderizarHistorico() {
         document.getElementById('historico').innerHTML = hist.map(i => `
-            <div class="hist-item">
-                <div class="hist-info">
-                    <b>${i.nome}</b>
-                    <small>${i.hora}</small>
-                </div>
-                <button class="btn-rechamada" onclick="chamar('${i.nome}')">RECHAMAR</button>
-            </div>
-        `).join('');
+            <div class="hist-item"><div class="hist-info"><b>${i.nome}</b><small>${i.hora}</small></div>
+            <button class="btn-rechamada" onclick="chamar('${i.nome}')">RECHAMAR</button></div>`).join('');
     }
 
-    // ==========================================
-    // LÓGICA DE CHAT RESTRITO PARA EQUIPE DE SAÚDE
-    // ==========================================
     (function inicializarChatSaude() {
-        const CARGOS_SAUDE = [
-            "médica", "médico", 
-            "enfermeira", "enfermeiro", 
-            "técnico de enf.", "técnica de enf."
-        ];
-
-        const cargoAtual = (pCargo || '').toLowerCase().trim();
-        const eProfissionalSaude = CARGOS_SAUDE.includes(cargoAtual);
-
-        if (!eProfissionalSaude) {
-            return;
-        }
-
-        const chatCard = document.getElementById('card-chat-saude');
+        const CARGOS_SAUDE = ["médica", "médico", "enfermeira", "enfermeiro", "técnico de enf.", "técnica de enf."];
+        if (!CARGOS_SAUDE.includes((pCargo || '').toLowerCase().trim())) return;
+        document.getElementById('card-chat-saude').classList.remove('hidden');
         const msgContainer = document.getElementById('chat-messages');
         const inputChat = document.getElementById('chat-input');
-        const btnSend = document.getElementById('btn-chat-send');
-
-        chatCard.classList.remove('hidden');
-
         const canalSaude = new BroadcastChannel('chat_usf_saude_local');
-
         function renderizarMensagem(autor, cargo, texto, tipo) {
             const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
             const bubble = document.createElement('div');
@@ -304,31 +248,16 @@
             msgContainer.appendChild(bubble);
             msgContainer.scrollTop = msgContainer.scrollHeight;
         }
-
-        function enviarMensagemLocal() {
+        function enviar() {
             const texto = inputChat.value.trim();
             if (!texto) return;
-
-            const payload = {
-                autor: pNome,
-                cargo: pCargo,
-                texto: texto
-            };
-
-            canalSaude.postMessage(payload);
+            canalSaude.postMessage({ autor: pNome, cargo: pCargo, texto });
             renderizarMensagem('Você', pCargo, texto, 'enviada');
             inputChat.value = '';
         }
-
-        btnSend.addEventListener('click', enviarMensagemLocal);
-        inputChat.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') enviarMensagemLocal();
-        });
-
-        canalSaude.onmessage = (event) => {
-            const { autor, cargo, texto } = event.data;
-            renderizarMensagem(autor, cargo, texto, 'recebida');
-        };
+        document.getElementById('btn-chat-send').addEventListener('click', enviar);
+        inputChat.addEventListener('keypress', e => { if (e.key === 'Enter') enviar(); });
+        canalSaude.onmessage = e => renderizarMensagem(e.data.autor, e.data.cargo, e.data.texto, 'recebida');
     })();
 </script>
 </body>
