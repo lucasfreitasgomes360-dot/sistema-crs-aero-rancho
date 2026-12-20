@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>TV Recepção 2027 - Rede Municipal de Urgência</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=p8FSBT_i3SAGMWLX37eduDjR0iW6R5b4h8u8oWcEAnU35CltTBUqEZ_BmaGSbF-dQLu2jprrekmEuH6hkNEppOmfgmCRZ9rCDk_7XhkfiGEQsbayVyV2iDY1WmZ-2txlQYoHCmNOHhkzT1H5dPq1JPLVXZEsihDW0zriaKuA_ax7TNfjy2u6iXx32M0XL-ApFJ03N8RG7vNPuGPW__at_Yqa9oIvdh9I7mB_FAOQ47SU8TuXiu9eXQsePXKEFXm1351YLo-H4iIMI8Ei7N-0m4X2enefuM7ARivl80vQBvE3QEe2LH3xCF0fqqIIOmEH" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
     <style>
         :root { --primary: #020617; --accent: #facc15; --text: #f8fafc; --card-bg: #0f172a; --footer-bg: #e11d48; }
@@ -212,7 +212,10 @@
 
         const fala = new SpeechSynthesisUtterance(mensagem);
         const vozes = window.speechSynthesis.getVoices();
-        fala.voice = vozes.find(v => v.lang === 'pt-BR' && (v.name.includes('Google') || v.name.includes('Antonio'))) || vozes.find(v => v.lang === 'pt-BR');
+        fala.voice =
+            vozes.find(v => v.lang === 'pt-BR' && v.name.includes('Daniel')) ||
+            vozes.find(v => v.lang === 'pt-BR' && v.name.includes('Antonio')) ||
+            vozes.find(v => v.lang === 'pt-BR');
         fala.lang = 'pt-BR';
         fala.onend = () => {
             atualizarHistorico({ senha: c.tipoAviso === "silencio" ? "AVISO DE SILÊNCIO" : aplicarLGPD(c.senha), consultorio: c.consultorio });
